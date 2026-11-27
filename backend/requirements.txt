@@ -1,8 +1,5 @@
 fastapi>=0.110
 uvicorn[standard]>=0.29
-sqlalchemy>=2.0
-pymysql>=1.1
-cryptography>=42.0
 pydantic>=2.6
 pydantic-settings>=2.2
 email-validator>=2.1
@@ -11,6 +8,7 @@ bcrypt>=4.1
 pyjwt>=2.8
 pytest>=8.0
 httpx>=0.27
+mysql-connector-python>=8.3
 
 # FastAPI: the framework that lets us write the API, meaning the URLs the frontend calls.
 # uvicorn: the server that actually runs the FastAPI app so a browser can reach it.
