@@ -12,8 +12,6 @@ mysql-connector-python>=8.3
 
 # FastAPI: the framework that lets us write the API, meaning the URLs the frontend calls.
 # uvicorn: the server that actually runs the FastAPI app so a browser can reach it.
-# SQLAlchemy: lets Python talk to MySQL using classes instead of raw SQL strings.
-# PyMySQL: the connector that SQLAlchemy uses to reach MySQL.
 # bcrypt: scrambles passwords for storage.
 # pyjwt: creates the login tokens.
 # pydantic and pydantic-settings: check that incoming data has the right shape and read the .env file.
