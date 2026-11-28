@@ -1,10 +1,15 @@
 import mysql.connector
 from fastapi import Depends, FastAPI, HTTPException
 
+from app.routers import auth, patients, doctors, appointments
+
 from app.db.connection import get_db
 
 app = FastAPI(title="PatientFlow API", version="0.1.0")
 
+app.include_router(auth.router)
+app.include_router(patients.router)
+app.include_router(appointments.router)
 
 @app.get("/health")
 def health(connection=Depends(get_db)):
