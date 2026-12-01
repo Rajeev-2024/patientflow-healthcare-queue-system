@@ -301,3 +301,64 @@ button.secondary {
   background: #e0f2fe;
   color: #075985;
 }
+
+.display-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.display-head h2 {
+  margin: 0;
+}
+
+.display-now {
+  background: linear-gradient(135deg, #0f766e, #0d9488);
+  color: #ffffff;
+  border-radius: 20px;
+  text-align: center;
+  padding: 32px 16px;
+  margin: 16px 0;
+}
+
+.now-label.light {
+  color: #ccfbf1;
+}
+
+.display-number {
+  font-size: 160px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.display-status {
+  font-size: 22px;
+  margin-top: 8px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.chip {
+  min-width: 72px;
+  text-align: center;
+  font-size: 30px;
+  font-weight: 700;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: #e0f2fe;
+  color: #075985;
+}
+
+.chip.Senior {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.chip.Emergency {
+  background: #fee2e2;
+  color: #991b1b;
+}
