@@ -55,38 +55,48 @@ function Display() {
 
   useQueueSocket(loadQueue);
 
+  let statusText = "Choose a department";
+  if (serving) {
+    statusText = serving.status === "Called" ? "Please go to the doctor's room" : "Consultation in progress";
+  } else if (departmentId) {
+    statusText = "Waiting for the next patient";
+  }
+
   return (
-    <div style={{ maxWidth: 600, margin: "40px auto", padding: 16, textAlign: "center" }}>
-      <h2>Waiting Room Display</h2>
-      {message && <p style={{ color: "red" }}>{message}</p>}
+    <div style={{ maxWidth: 900, margin: "32px auto", padding: 16 }}>
+      <div className="display-head">
+        <h2>Waiting Room</h2>
+        <select value={departmentId} onChange={(e) => setDepartmentId(e.target.value)}>
+          <option value="">Choose department</option>
+          {departments.map((dep) => (
+            <option key={dep.id} value={dep.id}>
+              {dep.name}
+            </option>
+          ))}
+        </select>
+      </div>
 
-      <select value={departmentId} onChange={(e) => setDepartmentId(e.target.value)}>
-        <option value="">Choose department</option>
-        {departments.map((dep) => (
-          <option key={dep.id} value={dep.id}>
-            {dep.name}
-          </option>
-        ))}
-      </select>
+      {message && <p className="error">{message}</p>}
 
-      <h3>Now serving</h3>
-      <p style={{ fontSize: 96, margin: 0, fontWeight: 700, color: "#0f766e" }}>
-        {serving ? serving.token_number : "-"}
-      </p>
-      {serving && (
-        <p>{serving.status === "Called" ? "Please go to the doctor's room" : "Consultation in progress"}</p>
-      )}
+      <div className="display-now">
+        <div className="now-label light">Now serving</div>
+        <div className="display-number">{serving ? serving.token_number : "-"}</div>
+        <div className="display-status">{statusText}</div>
+      </div>
 
       <h3>Next in line</h3>
-      <ul>
-        {waiting.map((t) => (
-          <li key={t.token_id}>
-            Token {t.token_number} - {t.patient_name}
-          </li>
-        ))}
-      </ul>
-      {waiting.length === 0 && departmentId && <p>No one is waiting</p>}
-          </div>
+      {waiting.length === 0 ? (
+        <p className="hint">{departmentId ? "No one is waiting." : "Select a department to see the queue."}</p>
+      ) : (
+        <div className="chips">
+          {waiting.map((t) => (
+            <div key={t.token_id} className={`chip ${t.priority}`}>
+              {t.token_number}
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }
 
