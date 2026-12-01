@@ -1,4 +1,4 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, Field
 
 
 class LoginRequest(BaseModel):
@@ -18,3 +18,9 @@ class TokenResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"
     user: UserOut
+
+class PatientRegister(BaseModel):
+    full_name: str
+    phone: str
+    email: EmailStr
+    password: str = Field(min_length=6)

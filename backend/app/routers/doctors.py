@@ -21,7 +21,7 @@ def list_doctors(
         cursor = connection.cursor(dictionary=True)
         cursor.execute(
             "SELECT d.doctor_id, u.full_name, d.specialization, d.room_name, "
-            "dep.name AS department_name "
+            "d.department_id, dep.name AS department_name "
             "FROM doctors d "
             "JOIN users u ON u.user_id = d.user_id "
             "JOIN departments dep ON dep.department_id = d.department_id "

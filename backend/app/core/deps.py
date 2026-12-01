@@ -48,3 +48,22 @@ def require_role(*allowed_roles: str):
         return current_user
 
     return checker
+
+def get_current_patient(
+    current_user: dict = Depends(require_role("patient")),
+    connection=Depends(get_db),
+) -> dict:
+    cursor = connection.cursor(dictionary=True)
+    cursor.execute(
+        "SELECT patient_id, clinic_id, full_name, phone FROM patients WHERE user_id = %s",
+        (current_user["user_id"],),
+    )
+    patient = cursor.fetchone()
+    cursor.close()
+
+    if patient is None:
+        raise HTTPException(
+            status_code=404,
+            detail="No patient record is linked to this account",
+        )
+    return patient
