@@ -1,0 +1,54 @@
+/* Doctor.css: Doctor console (number tiles and action buttons) */
+
+.stats {
+  display: flex;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 8px 24px rgba(15, 23, 42, 0.05);
+  padding: 20px;
+}
+
+.stat-num {
+  font-size: 34px;
+  font-weight: 700;
+  color: #0f766e;
+}
+
+.now-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 14px;
+}
+
+@media (max-width: 800px) {
+  .stats {
+    gap: 10px;
+  }
+
+  .stat {
+    padding: 14px 8px;
+    font-size: 13px;
+  }
+
+  .stat-num {
+    font-size: 28px;
+  }
+
+  .now-actions {
+    flex-wrap: wrap;
+  }
+
+  .now-actions button {
+    flex: 1;
+  }
+}

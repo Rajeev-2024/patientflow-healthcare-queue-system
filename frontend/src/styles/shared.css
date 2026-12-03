@@ -1,0 +1,167 @@
+/* shared.css: small pieces used on several pages (now-card, badges, buttons) */
+
+/* ---- now-card: current patient (Doctor) and my token (Patient) ---- */
+.now-card {
+  text-align: center;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 8px 24px rgba(15, 23, 42, 0.05);
+  padding: 22px;
+  margin: 8px 0 16px;
+}
+
+.now-card.idle {
+  background: #f8fafc;
+  border: 2px dashed #cbd5e1;
+  box-shadow: none;
+}
+
+.now-label {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.now-token {
+  font-size: 72px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #0f766e;
+}
+
+.now-name {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.call-alert {
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 20px;
+  font-weight: 700;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.info-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.info-row div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid #99f6e4;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.info-row span {
+  font-size: 12px;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+/* ---- badges: status and priority, with a coloured dot ---- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* token status */
+.badge.Waiting   { background: #e2e8f0; color: #334155; }
+.badge.Called    { background: #fef3c7; color: #92400e; }
+.badge.Serving   { background: #dcfce7; color: #166534; }
+.badge.Skipped   { background: #f1f5f9; color: #64748b; }
+
+/* appointment status */
+.badge.Booked    { background: #e0f2fe; color: #075985; }
+.badge.CheckedIn { background: #ede9fe; color: #5b21b6; }
+.badge.Completed { background: #dcfce7; color: #166534; }
+.badge.Cancelled { background: #fee2e2; color: #991b1b; }
+.badge.NoShow    { background: #ffedd5; color: #9a3412; }
+
+/* priority */
+.badge.Emergency { background: #fee2e2; color: #991b1b; }
+.badge.Senior    { background: #fef3c7; color: #92400e; }
+.badge.Normal    { background: #e0f2fe; color: #075985; }
+
+/* ---- buttons (extra polish on top of base.css) ---- */
+button {
+  border-radius: 10px;
+  padding: 9px 16px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.15);
+  transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+}
+
+button:hover {
+  box-shadow: 0 4px 10px rgba(13, 148, 136, 0.3);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button.secondary {
+  box-shadow: none;
+  border: 1px solid #cbd5e1;
+}
+
+button.secondary:hover {
+  background: #cbd5e1;
+  box-shadow: none;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+button.big {
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0d9488, #0f766e);
+}
+
+@media (max-width: 800px) {
+  .now-token {
+    font-size: 60px;
+  }
+
+  .now-name {
+    font-size: 18px;
+  }
+
+  /* touch-friendly controls: 44px tall, 16px text (stops the iPhone zooming in) */
+  input,
+  select {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  button {
+    min-height: 44px;
+  }
+
+  button.link {
+    min-height: 0;
+  }
+}

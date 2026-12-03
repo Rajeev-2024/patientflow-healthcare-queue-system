@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import client from "../api/client";
 import useQueueSocket from "../hooks/useQueueSocket";
+import PageHeader from "../components/PageHeader";
+import "./Display.css";
 
 function Display() {
   const [serving, setServing] = useState(null);
@@ -64,8 +66,7 @@ function Display() {
 
   return (
     <div style={{ maxWidth: 900, margin: "32px auto", padding: 16 }}>
-      <div className="display-head">
-        <h2>Waiting Room</h2>
+      <PageHeader title="Waiting Room">
         <select value={departmentId} onChange={(e) => setDepartmentId(e.target.value)}>
           <option value="">Choose department</option>
           {departments.map((dep) => (
@@ -74,11 +75,11 @@ function Display() {
             </option>
           ))}
         </select>
-      </div>
+      </PageHeader>
 
       {message && <p className="error">{message}</p>}
 
-      <div className="display-now">
+      <div className={`display-now ${serving && serving.status === "Called" ? "calling" : ""}`}>
         <div className="now-label light">Now serving</div>
         <div className="display-number">{serving ? serving.token_number : "-"}</div>
         <div className="display-status">{statusText}</div>

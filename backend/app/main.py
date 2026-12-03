@@ -3,6 +3,7 @@ from fastapi import Depends, FastAPI, HTTPException, WebSocket, WebSocketDisconn
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.routers import auth, patients, doctors, appointments, queue
+from app.routers import patient_portal
 
 from app.db.connection import get_db
 
@@ -12,6 +13,7 @@ app = FastAPI(title="PatientFlow API", version="0.1.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173"],
+    allow_origin_regex=r"http://(192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+):5173",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -21,6 +23,7 @@ app.include_router(patients.router)
 app.include_router(doctors.router)
 app.include_router(appointments.router)
 app.include_router(queue.router)
+app.include_router(patient_portal.router)
 
 @app.get("/health")
 def health(connection=Depends(get_db)):

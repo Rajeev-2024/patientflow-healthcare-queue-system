@@ -1,0 +1,64 @@
+/* PageHeader.css: title on the left, date on the right */
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: 28px;
+  color: #0f172a;
+}
+
+.page-header p {
+  margin: 4px 0 0;
+  color: #64748b;
+}
+
+.page-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.date-chip {
+  background: #ffffff;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  color: #334155;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+}
+
+@media (max-width: 800px) {
+  .page-header {
+    margin-bottom: 14px;
+  }
+
+  .page-header h1 {
+    font-size: 22px;
+  }
+
+  .page-header p {
+    font-size: 14px;
+  }
+
+  /* the date is hidden on phones to keep the top clean */
+  .date-chip {
+    display: none;
+  }
+
+  .page-header-right {
+    width: 100%;
+  }
+
+  .page-header-right select {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+}

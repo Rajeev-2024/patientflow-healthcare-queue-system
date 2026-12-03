@@ -1,0 +1,74 @@
+/* MyToken.css: the big token card on the Patient page */
+
+.patient-wrap .now-card {
+  text-align: center;
+  padding: 36px 28px !important;
+  border-radius: 20px;
+  border-top: 6px solid #0d9488;
+}
+
+.patient-wrap .now-label {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.patient-wrap .now-token {
+  font-size: 96px;
+  line-height: 1.1;
+  font-weight: 800;
+  color: #0f766e;
+  margin: 8px 0 14px;
+}
+
+.patient-wrap .now-name {
+  margin: 16px 0 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.patient-wrap .hint {
+  color: #64748b;
+}
+
+.patient-wrap .call-alert {
+  margin: 18px 0 0;
+  padding: 12px;
+  border-radius: 12px;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.patient-wrap .info-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.patient-wrap .info-row span {
+  display: block;
+  font-size: 12px;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.patient-wrap .info-row b {
+  font-size: 16px;
+}
+
+@media (max-width: 800px) {
+  .patient-wrap .now-card {
+    padding: 28px 18px !important;
+  }
+
+  .patient-wrap .now-token {
+    font-size: 80px;
+  }
+}

@@ -1,0 +1,155 @@
+/* base.css: page background, text, form controls, buttons, lists, tables */
+
+:root {
+  font-family: "Segoe UI", system-ui, Arial, sans-serif;
+  color: #1e293b;
+}
+
+body {
+  margin: 0;
+  background: #eef2f7;
+  min-height: 100vh;
+}
+
+/* every page's top box becomes a white card */
+#root > div {
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+  padding: 24px !important;
+}
+
+h2 {
+  margin-top: 0;
+  color: #0f766e;
+  font-size: 26px;
+}
+
+h3 {
+  color: #0f172a;
+  font-size: 17px;
+  margin: 24px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+p {
+  line-height: 1.5;
+}
+
+a {
+  color: #0d9488;
+  font-weight: 600;
+}
+
+.sub {
+  color: #64748b;
+  margin-top: -6px;
+}
+
+.hint {
+  color: #64748b;
+  font-size: 14px;
+  margin: 4px 0 0;
+}
+
+.error {
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+.success {
+  color: #15803d;
+  font-weight: 600;
+}
+
+/* form controls */
+input,
+select {
+  font: inherit;
+  padding: 9px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #0d9488;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+/* buttons */
+button {
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  background: #0d9488;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px !important;
+}
+
+button:hover {
+  background: #0f766e;
+}
+
+button.big {
+  font-size: 18px;
+  padding: 12px 28px !important;
+  margin-top: 10px;
+}
+
+button.secondary {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+button.link {
+  background: transparent;
+  color: #0d9488;
+  padding: 2px 8px !important;
+}
+
+/* lists */
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0;
+}
+
+li {
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+li button {
+  margin-left: 8px;
+  padding: 5px 12px !important;
+  font-size: 13px;
+}
+
+/* tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+
+th {
+  text-align: left;
+  font-size: 13px;
+  color: #64748b;
+  padding: 8px 10px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+td {
+  padding: 10px;
+  border-bottom: 1px solid #eef2f7;
+}

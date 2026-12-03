@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import client from "../api/client";
 import useQueueSocket from "../hooks/useQueueSocket";
+import PageHeader from "../components/PageHeader";
+import "./Doctor.css";
 
 function Doctor() {
   const [queue, setQueue] = useState([]);
@@ -37,7 +39,7 @@ function Doctor() {
 
   return (
     <div style={{ maxWidth: 720, margin: "32px auto", padding: 16 }}>
-      <h2>Doctor Console</h2>
+      <PageHeader title="Doctor Console" subtitle={`Welcome, ${user.full_name}`} />
       <p className="sub">Welcome, {user.full_name}</p>
       {message && <p className="error">{message}</p>}
 

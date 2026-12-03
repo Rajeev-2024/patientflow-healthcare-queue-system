@@ -1,0 +1,93 @@
+/* Display.css: waiting-room TV screen */
+
+.display-now {
+  background: linear-gradient(135deg, #0f766e, #0d9488);
+  color: #ffffff;
+  border-radius: 24px;
+  text-align: center;
+  padding: 48px 16px;
+  margin: 8px 0 24px;
+  box-shadow: 0 12px 32px rgba(15, 118, 110, 0.3);
+}
+
+.now-label.light {
+  color: #ccfbf1;
+}
+
+.display-number {
+  font-size: 200px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 4px;
+}
+
+.display-status {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 8px 22px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 24px;
+}
+
+/* pulses while a patient is Called */
+.display-now.calling {
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 12px 32px rgba(15, 118, 110, 0.3); }
+  50%      { box-shadow: 0 0 0 14px rgba(13, 148, 136, 0.25); }
+}
+
+/* "Next in line" chips */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.chip {
+  min-width: 90px;
+  text-align: center;
+  font-size: 34px;
+  font-weight: 700;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: #e0f2fe;
+  color: #075985;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+}
+
+.chip.Senior {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.chip.Emergency {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+@media (max-width: 800px) {
+  .display-now {
+    padding: 28px 12px;
+    border-radius: 18px;
+  }
+
+  .display-number {
+    font-size: 110px;
+    letter-spacing: 2px;
+  }
+
+  .display-status {
+    font-size: 17px;
+    padding: 6px 16px;
+  }
+
+  .chip {
+    min-width: 64px;
+    font-size: 26px;
+    padding: 10px 14px;
+  }
+}

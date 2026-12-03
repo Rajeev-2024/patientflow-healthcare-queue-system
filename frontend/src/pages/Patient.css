@@ -1,0 +1,12 @@
+/* Patient.css: wrapper that centres the token card (card itself: MyToken.css) */
+
+.patient-wrap {
+  max-width: 520px;
+  margin: 24px auto 0;
+}
+
+@media (max-width: 800px) {
+  .patient-wrap {
+    margin-top: 8px;
+  }
+}

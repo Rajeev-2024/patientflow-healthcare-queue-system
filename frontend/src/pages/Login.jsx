@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import client from "../api/client";
+import "./Auth.css";
 
 const HOME_BY_ROLE = {
   admin: "/reception",
@@ -41,33 +42,68 @@ function Login() {
   }
 
   return (
-    <div style={{ maxWidth: 360, margin: "80px auto", padding: 16 }}>
-      <h2>PatientFlow Login</h2>
-      <form onSubmit={handleSubmit}>
-        <input
-          type="email"
-          placeholder="Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-          style={{ display: "block", width: "100%", marginBottom: 12, padding: 8 }}
-        />
-        <input
-          type="password"
-          placeholder="Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-          style={{ display: "block", width: "100%", marginBottom: 12, padding: 8 }}
-        />
-        <button type="submit" style={{ padding: "8px 16px" }}>
-          Login
-        </button>
-      </form>
-      {error && <p style={{ color: "red" }}>{error}</p>}
-      <p>
-        New patient? <Link to="/register">Sign up</Link>
-      </p>
+    <div className="auth-page">
+      <div className="auth-hero">
+        <h1>PatientFlow</h1>
+        <p>Smarter clinic queues. Book a visit, track your token and skip the crowded waiting room.</p>
+
+        <div className="hero-point">
+          <div className="hero-icon">📅</div>
+          <div>
+            <b>Book in seconds</b>
+            <span>Pick a doctor and a time that suits you</span>
+          </div>
+        </div>
+        <div className="hero-point">
+          <div className="hero-icon">🎫</div>
+          <div>
+            <b>Live token tracking</b>
+            <span>See how many people are ahead of you</span>
+          </div>
+        </div>
+        <div className="hero-point">
+          <div className="hero-icon">⚡</div>
+          <div>
+            <b>Instant updates</b>
+            <span>Your screen changes the moment you are called</span>
+          </div>
+        </div>
+      </div>
+
+      <div className="auth-form-wrap">
+        <form className="auth-card" onSubmit={handleSubmit}>
+          <h2>Welcome back</h2>
+          <p className="sub">Log in to continue</p>
+
+          <label>
+            Email
+            <input
+              type="email"
+              placeholder="you@example.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+          </label>
+          <label>
+            Password
+            <input
+              type="password"
+              placeholder="Your password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            />
+          </label>
+
+          {error && <p className="error">{error}</p>}
+          <button type="submit">Log in</button>
+
+          <p className="auth-alt">
+            New patient? <Link to="/register">Create an account</Link>
+          </p>
+        </form>
+      </div>
     </div>
   );
 }

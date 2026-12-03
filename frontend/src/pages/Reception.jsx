@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import client from "../api/client";
+import PageHeader from "../components/PageHeader";
+import "./Reception.css";
 
 function Reception() {
   const today = new Date().toLocaleDateString("en-CA");
@@ -179,8 +181,8 @@ function Reception() {
   const isGood = /^(Token|Booked|Registered)/.test(message);
 
   return (
-    <div style={{ maxWidth: 680, margin: "32px auto", padding: 16 }}>
-      <h2>Reception</h2>
+    <div style={{ maxWidth: 820, margin: "32px auto", padding: 16 }}>
+      <PageHeader title="Reception" subtitle="Register, book, check in and issue tokens" />
 
       <div className="banner">
         {selectedPatient ? (
@@ -212,29 +214,65 @@ function Reception() {
         </button>
       </div>
 
-      {message && <p style={{ color: isGood ? "green" : "red", fontWeight: 600 }}>{message}</p>}
+      {message && <p className={isGood ? "success" : "error"}>{message}</p>}
 
       {tab === "patient" && (
         <div>
           <p className="hint">Find the patient by name or phone and click Select. New patient? Register below.</p>
+
           <h3>Search patient</h3>
-          <form onSubmit={searchPatients}>
-            <input placeholder="Name or phone" value={query} onChange={(e) => setQuery(e.target.value)} required />{" "}
+          <form className="inline-form" onSubmit={searchPatients}>
+            <input
+              className="grow"
+              placeholder="Name or phone"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              required
+            />
             <button type="submit">Search</button>
           </form>
-          <ul>
-            {patients.map((p) => (
-              <li key={p.patient_id}>
-                #{p.patient_id} - {p.full_name} ({p.phone})
-                <button onClick={() => setSelectedPatient(p)}>Select</button>
-              </li>
-            ))}
-          </ul>
+
+          {patients.length > 0 && (
+            <table className="appt-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Phone</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                {patients.map((p) => (
+                  <tr key={p.patient_id}>
+                    <td>#{p.patient_id}</td>
+                    <td>
+                      <b>{p.full_name}</b>
+                    </td>
+                    <td>{p.phone}</td>
+                    <td className="right">
+                      {selectedPatient && selectedPatient.patient_id === p.patient_id ? (
+                        <span className="badge Serving">Selected</span>
+                      ) : (
+                        <button onClick={() => setSelectedPatient(p)}>Select</button>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
 
           <h3>Register new patient</h3>
-          <form onSubmit={registerPatient}>
-            <input placeholder="Full name" value={fullName} onChange={(e) => setFullName(e.target.value)} required />{" "}
-            <input placeholder="Phone" value={phone} onChange={(e) => setPhone(e.target.value)} required />{" "}
+          <form className="form-grid" onSubmit={registerPatient}>
+            <label>
+              Full name
+              <input value={fullName} onChange={(e) => setFullName(e.target.value)} required />
+            </label>
+            <label>
+              Phone
+              <input value={phone} onChange={(e) => setPhone(e.target.value)} required />
+            </label>
             <button type="submit">Register</button>
           </form>
         </div>
@@ -242,67 +280,108 @@ function Reception() {
 
       {tab === "book" && (
         <div>
-          <p className="hint">Book a future visit. Choose a doctor and a date, then click Book on a free time.</p>
-          <form onSubmit={loadSlots}>
-            <select value={doctorId} onChange={(e) => setDoctorId(e.target.value)} required>
-              <option value="">Choose doctor</option>
-              {doctors.map((d) => (
-                <option key={d.doctor_id} value={d.doctor_id}>
-                  {d.full_name} - {d.department_name}
-                </option>
-              ))}
-            </select>{" "}
-            <input type="date" value={day} onChange={(e) => setDay(e.target.value)} required />{" "}
+          <p className="hint">Book a future visit. Choose a doctor and a date, then click a free time.</p>
+          <form className="form-grid" onSubmit={loadSlots}>
+            <label>
+              Doctor
+              <select value={doctorId} onChange={(e) => setDoctorId(e.target.value)} required>
+                <option value="">Choose doctor</option>
+                {doctors.map((d) => (
+                  <option key={d.doctor_id} value={d.doctor_id}>
+                    {d.full_name} - {d.department_name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Date
+              <input type="date" value={day} onChange={(e) => setDay(e.target.value)} required />
+            </label>
             <button type="submit">Show slots</button>
           </form>
-          <ul>
-            {slots.map((s) => (
-              <li key={s.slot_start}>
-                {s.slot_start.slice(11, 16)} - {s.slot_end.slice(11, 16)}
-                <button onClick={() => bookSlot(s.slot_start)}>Book</button>
-              </li>
-            ))}
-          </ul>
+
+          {slots.length > 0 && (
+            <>
+              <h3>Free times (click to book)</h3>
+              <div className="slot-grid">
+                {slots.map((s) => (
+                  <button key={s.slot_start} className="slot-btn" onClick={() => bookSlot(s.slot_start)}>
+                    {s.slot_start.slice(11, 16)}
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
         </div>
       )}
 
       {tab === "checkin" && (
         <div>
           <p className="hint">When a patient arrives: click Check in, then Get token.</p>
-          <form onSubmit={loadAppointments}>
-            <input type="date" value={apptDay} onChange={(e) => setApptDay(e.target.value)} required />{" "}
+          <form className="inline-form" onSubmit={loadAppointments}>
+            <input type="date" value={apptDay} onChange={(e) => setApptDay(e.target.value)} required />
             <button type="submit">Load appointments</button>
           </form>
-          <ul>
-            {appointments.map((a) => (
-              <li key={a.appointment_id}>
-                {a.slot_start.slice(11, 16)} - {a.patient_name} with {a.doctor_name} [{a.status}]
-                {a.status === "Booked" && <button onClick={() => checkIn(a.appointment_id)}>Check in</button>}
-                {a.status === "CheckedIn" && <button onClick={() => issueToken(a)}>Get token</button>}
-              </li>
-            ))}
-          </ul>
-          {appointments.length === 0 && <p>No appointments on this day.</p>}
+
+          {appointments.length === 0 ? (
+            <p className="hint">No appointments on this day.</p>
+          ) : (
+            <table className="appt-table">
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Patient</th>
+                  <th>Doctor</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                {appointments.map((a) => (
+                  <tr key={a.appointment_id}>
+                    <td>
+                      <b>{a.slot_start.slice(11, 16)}</b>
+                    </td>
+                    <td>{a.patient_name}</td>
+                    <td>{a.doctor_name}</td>
+                    <td>
+                      <span className={`badge ${a.status}`}>{a.status}</span>
+                    </td>
+                    <td className="right">
+                      {a.status === "Booked" && <button onClick={() => checkIn(a.appointment_id)}>Check in</button>}
+                      {a.status === "CheckedIn" && <button onClick={() => issueToken(a)}>Get token</button>}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
         </div>
       )}
 
       {tab === "walkin" && (
         <div>
           <p className="hint">For a patient with no appointment. Select the patient in tab 1 first.</p>
-          <form onSubmit={issueWalkInToken}>
-            <select value={walkinDept} onChange={(e) => setWalkinDept(e.target.value)} required>
-              <option value="">Choose department</option>
-              {departments.map((dep) => (
-                <option key={dep.id} value={dep.id}>
-                  {dep.name}
-                </option>
-              ))}
-            </select>{" "}
-            <select value={priority} onChange={(e) => setPriority(e.target.value)}>
-              <option value="Normal">Normal</option>
-              <option value="Senior">Senior</option>
-              <option value="Emergency">Emergency</option>
-            </select>{" "}
+          <form className="form-grid" onSubmit={issueWalkInToken}>
+            <label>
+              Department
+              <select value={walkinDept} onChange={(e) => setWalkinDept(e.target.value)} required>
+                <option value="">Choose department</option>
+                {departments.map((dep) => (
+                  <option key={dep.id} value={dep.id}>
+                    {dep.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Priority
+              <select value={priority} onChange={(e) => setPriority(e.target.value)}>
+                <option value="Normal">Normal</option>
+                <option value="Senior">Senior</option>
+                <option value="Emergency">Emergency</option>
+              </select>
+            </label>
             <button type="submit">Get walk-in token</button>
           </form>
         </div>

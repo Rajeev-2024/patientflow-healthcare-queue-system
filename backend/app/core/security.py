@@ -12,9 +12,11 @@ def hash_password(plain_password: str) -> str:
 
 
 def verify_password(plain_password: str, password_hash: str) -> bool:
-    return bcrypt.checkpw(
-        plain_password.encode("utf-8"), password_hash.encode("utf-8")
-    )
+    password_bytes = plain_password.encode("utf-8")
+    if len(password_bytes) > 72:
+        return False
+    return bcrypt.checkpw(password_bytes, password_hash.encode("utf-8"))
+    
 
 def create_access_token(user_id: int, role: str, clinic_id: int) -> str:
     expires_at = datetime.now(timezone.utc) + timedelta(

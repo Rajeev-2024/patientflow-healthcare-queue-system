@@ -5,7 +5,7 @@ function useQueueSocket(onChange) {
   latest.current = onChange;
 
   useEffect(() => {
-    const socket = new WebSocket("ws://127.0.0.1:8000/ws");
+    const socket = new WebSocket(`ws://${window.location.host}/ws`);
     socket.onmessage = () => latest.current();
     return () => socket.close();
   }, []);

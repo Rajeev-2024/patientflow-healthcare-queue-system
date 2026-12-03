@@ -12,6 +12,8 @@ router = APIRouter(prefix="/auth", tags=["Auth"])
 @router.post("/register", status_code=status.HTTP_201_CREATED)
 def register_patient(data: PatientRegister, connection=Depends(get_db)):
     try:
+        if len(data.password.encode("utf-8")) > 72:
+            raise HTTPException(status_code=400, detail="Password is too long (maximum 72 characters)")
         cursor = connection.cursor(dictionary=True)
 
         cursor.execute("SELECT user_id FROM users WHERE email = %s", (data.email,))

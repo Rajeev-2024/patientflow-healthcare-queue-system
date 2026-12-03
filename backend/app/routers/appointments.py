@@ -17,6 +17,9 @@ def create_appointment(
     connection=Depends(get_db),
 ):
     try:
+        if data.slot_start.replace(tzinfo=None) < datetime.now():
+            raise HTTPException(status_code=400, detail="Cannot book a time that has already passed")
+        
         cursor = connection.cursor(dictionary=True)
 
         cursor.execute(

@@ -1,3 +1,4 @@
+import "./Auth.css";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import client from "../api/client";
@@ -33,49 +34,81 @@ function Register() {
   }
 
   return (
-    <div style={{ maxWidth: 360, margin: "80px auto", padding: 16 }}>
-      <h2>Patient Sign Up</h2>
-      <form onSubmit={handleSubmit}>
-        <input
-          placeholder="Full name"
-          value={fullName}
-          onChange={(e) => setFullName(e.target.value)}
-          required
-          style={{ display: "block", width: "100%", marginBottom: 12, padding: 8 }}
-        />
-        <input
-          placeholder="Phone"
-          value={phone}
-          onChange={(e) => setPhone(e.target.value)}
-          required
-          style={{ display: "block", width: "100%", marginBottom: 12, padding: 8 }}
-        />
-        <input
-          type="email"
-          placeholder="Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-          style={{ display: "block", width: "100%", marginBottom: 12, padding: 8 }}
-        />
-        <input
-          type="password"
-          placeholder="Password (at least 6 characters)"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-          minLength={6}
-          style={{ display: "block", width: "100%", marginBottom: 12, padding: 8 }}
-        />
-        <button type="submit" style={{ padding: "8px 16px" }}>
-          Sign up
-        </button>
-      </form>
-      {error && <p style={{ color: "red" }}>{error}</p>}
-      {success && <p style={{ color: "green" }}>{success}</p>}
-      <p>
-        Already have an account? <Link to="/login">Log in</Link>
-      </p>
+    <div className="auth-page">
+      <div className="auth-hero">
+        <h1>PatientFlow</h1>
+        <p>Create your patient account to track your visit and see your token live.</p>
+
+        <div className="hero-point">
+          <div className="hero-icon">📱</div>
+          <div>
+            <b>Your token on your phone</b>
+            <span>No need to stand in line and wait</span>
+          </div>
+        </div>
+        <div className="hero-point">
+          <div className="hero-icon">🔒</div>
+          <div>
+            <b>Private and secure</b>
+            <span>Only front-desk details, no medical records</span>
+          </div>
+        </div>
+      </div>
+
+      <div className="auth-form-wrap">
+        <form className="auth-card" onSubmit={handleSubmit}>
+          <h2>Create account</h2>
+          <p className="sub">It takes less than a minute</p>
+
+          <label>
+            Full name
+            <input
+              placeholder="Your full name"
+              value={fullName}
+              onChange={(e) => setFullName(e.target.value)}
+              required
+            />
+          </label>
+          <label>
+            Phone
+            <input
+              placeholder="Your phone number"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              required
+            />
+          </label>
+          <label>
+            Email
+            <input
+              type="email"
+              placeholder="you@example.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+          </label>
+          <label>
+            Password
+            <input
+              type="password"
+              placeholder="At least 6 characters"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              minLength={6}
+            />
+          </label>
+
+          {error && <p className="error">{error}</p>}
+          {success && <p className="success">{success}</p>}
+          <button type="submit">Sign up</button>
+
+          <p className="auth-alt">
+            Already have an account? <Link to="/login">Log in</Link>
+          </p>
+        </form>
+      </div>
     </div>
   );
 }

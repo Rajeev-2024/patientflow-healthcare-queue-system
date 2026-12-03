@@ -1,0 +1,61 @@
+/* dashboard.css: section titles and tables (all logged-in pages) */
+
+body.has-sidebar #root > div h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #334155;
+  margin: 28px 0 12px;
+}
+
+body.has-sidebar table {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 8px 24px rgba(15, 23, 42, 0.05);
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+}
+
+body.has-sidebar th {
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-align: left;
+  padding: 12px 16px;
+}
+
+body.has-sidebar td {
+  padding: 14px 16px;
+  border-top: 1px solid #eef2f7;
+}
+
+body.has-sidebar tbody tr:hover {
+  background: #f0fdfa;
+}
+
+/* phones: smaller cells that wrap, and the table always fills the full width */
+@media (max-width: 800px) {
+  body.has-sidebar table:not(.appt-table) {
+    display: table;
+    width: 100%;
+  }
+
+  body.has-sidebar table {
+    font-size: 14px;
+  }
+
+  body.has-sidebar th,
+  body.has-sidebar td {
+    padding: 10px 10px;
+    overflow-wrap: break-word;
+  }
+
+  body.has-sidebar td:first-child,
+  body.has-sidebar td .badge,
+  body.has-sidebar td button {
+    white-space: nowrap;
+  }
+}
