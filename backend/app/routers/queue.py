@@ -161,8 +161,9 @@ def call_next(
     except HTTPException:
         connection.rollback()
         raise
-    except mysql.connector.Error:
+    except mysql.connector.Error as error:
         connection.rollback()
+        print("CALL-NEXT ERROR:", error, flush=True)
         raise HTTPException(status_code=503, detail="Could not call next patient")
 
     return called
