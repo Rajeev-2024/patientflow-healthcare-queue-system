@@ -55,7 +55,7 @@ def doctor_is_busy(cursor, doctor_id: int) -> bool:
         "JOIN queues q ON q.queue_id = t.queue_id "
         "WHERE t.doctor_id = %s AND t.status IN ('Called', 'Serving') "
         "AND q.queue_date = CURDATE() "
-        "LIMIT 1 FOR UPDATE OF t",
+        "LIMIT 1 FOR UPDATE",
         (doctor_id,),
     )
     return cursor.fetchone() is not None
