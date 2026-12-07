@@ -68,7 +68,7 @@ def find_next_waiting_token(cursor, queue_id: int, doctor_id: int):
         "WHERE t.queue_id = %s AND t.status = 'Waiting' "
         "AND (t.appointment_id IS NULL OR a.doctor_id = %s) "
         "ORDER BY t.priority DESC, t.token_number ASC "
-        "LIMIT 1 FOR UPDATE OF t",
+        "LIMIT 1 FOR UPDATE",
         (queue_id, doctor_id),
     )
     return cursor.fetchone()
